@@ -1,3 +1,4 @@
+import {deadlineAdvice} from './deadline-advice.js'
 import TaskProgress from './TaskProgress.jsx'
 import {taskStreak} from './task-metrics.js'
 import TaskCalendar from './TaskCalendar.jsx'
@@ -128,6 +129,9 @@ function TaskForm({ task, team, user, save, close, busy }) {
       dueDate: '',
       dueTime: '',
       progress: 0,
+      category: 'Personal',
+      effort: 'Medium',
+      priority: 'Medium',
       project: '',
       assigneeId: user.id,
       subtasks: [],
@@ -170,6 +174,12 @@ function TaskForm({ task, team, user, save, close, busy }) {
           placeholder="Add details"
         />
       </label>
+      <div className="tf-form-row">
+        <label>Category<select value={draft.category || 'Other'} onChange={e=>field('category',e.target.value)}>{['Personal','Work','Family','Shopping','Health','Fitness','Studies','Finance','Home','Travel','Social','Errands','Software Engineering','Data Engineering & AI','DevOps & Infrastructure','Finance & Compliance','Marketing & Content','Operations','Product Design','Quality Assurance','Other'].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Effort<select value={draft.effort || 'Medium'} onChange={e=>field('effort',e.target.value)}>{['Light','Medium','Hard'].map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Priority<select value={draft.priority || 'Medium'} onChange={e=>field('priority',e.target.value)}>{['Low','Medium','High','Urgent'].map(x=><option key={x}>{x}</option>)}</select></label>
+      </div>
+      {deadlineAdvice(draft) && <div className="goal-hint" role="status">Historical suggestion: {deadlineAdvice(draft).days} days from today ({deadlineAdvice(draft).date}), based on {deadlineAdvice(draft).samples} similar tasks. The suggested date is a historical 80th percentile, not a guarantee. <button type="button" className="tf-secondary" onClick={()=>field('dueDate',deadlineAdvice(draft).date)}>Use suggested date</button></div>}
       <div className="tf-form-row">
         <label>
           {draft.ongoing ? "Target date (optional)" : "Deadline"}
@@ -368,7 +378,7 @@ export default function Dashboard({ user, onLogout }) {
         <button className="tf-task-main" onClick={() => open('detail', t.id)}>
           <strong>{t.title}</strong><span className="task-progress-label">{t.progress || 0}% complete · 🔥 {streak} day streak</span><span className="task-progress-track"><i style={{width:(t.progress||0)+'%'}}/></span>
           <span>
-            {t.ongoing && <span>Daily preparation</span>}
+            {t.ongoing && <span>Daily preparation</span>}{t.category && <span>{t.category} · {t.effort || 'Medium'} effort</span>}{t.shiftCount > 0 && <span>↪ {t.shiftCount} deadline shift{t.shiftCount === 1 ? '' : 's'}</span>}
             {t.project && (
               <>
                 <Icon name="folder" size={14} />
@@ -811,7 +821,7 @@ export default function Dashboard({ user, onLogout }) {
               >
                 {status(active)}
               </span>
-              <h3>{active.title}</h3>
+              <h3>{active.title}</h3><p>{active.category || 'Other'} · {active.effort || 'Medium'} effort · {active.priority || 'Medium'} priority{active.shiftCount ? ` · deadline shifted ${active.shiftCount} time(s)` : ''}</p>
               <TaskProgress task={active} refresh={refresh} allowed={allowed(active)}/>
               {active.ongoing && <GoalSessions task={active} user={user} refresh={refresh} allowed={allowed(active)}/>}
               <p className="tf-description">

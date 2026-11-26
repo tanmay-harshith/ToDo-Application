@@ -1,0 +1,57 @@
+{
+  "sourceRows": 5000,
+  "trainingRows": 4000,
+  "testRows": 1000,
+  "trainingDelayRate": 0.36575,
+  "testDelayRate": 0.36,
+  "brier": 0.1291452995537038,
+  "baselineBrier": 0.23043306250000292,
+  "accuracyAt50": 0.816,
+  "auc": 0.8825889756944445,
+  "candidateDeadlineBrier": 0.2581123587243964,
+  "candidateDeadlineBaselineBrier": 0.24997499999999717,
+  "candidateDeadlineAccuracy": 0.579,
+  "candidateDeadlineAuc": 0.6171497149714972,
+  "categories": {
+    "Data Engineering & AI": {
+      "delayed": 207,
+      "total": 652,
+      "rate": 0.3174846625766871
+    },
+    "DevOps & Infrastructure": {
+      "delayed": 241,
+      "total": 647,
+      "rate": 0.37248840803709427
+    },
+    "Finance & Compliance": {
+      "delayed": 234,
+      "total": 640,
+      "rate": 0.365625
+    },
+    "Marketing & Content": {
+      "delayed": 223,
+      "total": 606,
+      "rate": 0.367986798679868
+    },
+    "Operations": {
+      "delayed": 227,
+      "total": 618,
+      "rate": 0.3673139158576052
+    },
+    "Product Design": {
+      "delayed": 229,
+      "total": 605,
+      "rate": 0.3785123966942149
+    },
+    "Quality Assurance": {
+      "delayed": 223,
+      "total": 613,
+      "rate": 0.3637846655791191
+    },
+    "Software Engineering": {
+      "delayed": 239,
+      "total": 619,
+      "rate": 0.3861066235864297
+    }
+  }
+}

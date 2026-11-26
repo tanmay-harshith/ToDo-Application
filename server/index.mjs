@@ -40,7 +40,7 @@ db.exec(`
 if (!db.prepare("PRAGMA table_info(tasks)").all().some(column => column.name === "ongoing")) {
   db.exec("ALTER TABLE tasks ADD COLUMN ongoing INTEGER NOT NULL DEFAULT 0");
 }
-for (const [name,sql] of [["dueTime","TEXT NOT NULL DEFAULT ''"],["progress","INTEGER NOT NULL DEFAULT 0"],["completedAt","TEXT"]]) {
+for (const [name,sql] of [["dueTime","TEXT NOT NULL DEFAULT ''"],["progress","INTEGER NOT NULL DEFAULT 0"],["completedAt","TEXT"],["category","TEXT NOT NULL DEFAULT 'Other'"],["effort","TEXT NOT NULL DEFAULT 'Medium'"],["priority","TEXT NOT NULL DEFAULT 'Medium'"],["originalDueDate","TEXT NOT NULL DEFAULT ''"],["shiftCount","INTEGER NOT NULL DEFAULT 0"]]) {
  if (!db.prepare("PRAGMA table_info(tasks)").all().some(column=>column.name===name)) db.exec("ALTER TABLE tasks ADD COLUMN "+name+" "+sql);
 }
 db.exec("CREATE TABLE IF NOT EXISTS goal_checkins(taskId TEXT NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,userId TEXT NOT NULL REFERENCES users(id),day TEXT NOT NULL,minutes INTEGER NOT NULL,note TEXT NOT NULL,createdAt TEXT NOT NULL,PRIMARY KEY(taskId,userId,day))");
@@ -256,6 +256,14 @@ function taskFields(b, old, uid) {
   const description = clean(value.description ?? "", 6000, "description");
   const project = clean(value.project ?? "", 120, "project");
   const dueDate = value.dueDate ?? "";
+  const category = clean(value.category ?? "Other", 60, "category", true);
+  const effort = value.effort ?? "Medium";
+  const priority = value.priority ?? "Medium";
+  check(["Light","Medium","Hard"].includes(effort), "Choose a valid effort level.");
+  check(["Low","Medium","High","Urgent"].includes(priority), "Choose a valid priority.");
+  const shifted = !!old && !!old.dueDate && old.dueDate !== dueDate;
+  const originalDueDate = old?.originalDueDate || old?.dueDate || dueDate;
+  const shiftCount = (old?.shiftCount || 0) + (shifted ? 1 : 0);
   const dueTime = value.dueTime ?? "";
   check(typeof dueTime === "string" && (dueTime === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(dueTime)) && (!dueTime || dueDate), "Choose a valid deadline time.");
   const progress = value.completed ? 100 : (value.progress ?? 0);
@@ -312,7 +320,7 @@ function taskFields(b, old, uid) {
     value.completed ? 1 : 0,
     JSON.stringify(subtasks),
     value.ongoing ? 1 : 0,
-    dueTime,progress,completedAt,
+    dueTime,progress,completedAt,category,effort,priority,originalDueDate,shiftCount,
   ];
 }
 async function api(req, res, path) {
@@ -504,7 +512,7 @@ async function api(req, res, path) {
     const id = randomUUID();
     const fields = taskFields(b, null, uid);
     run(
-      "INSERT INTO tasks(title,description,dueDate,teamId,project,assigneeId,completed,subtasks,ongoing,dueTime,progress,completedAt,id,ownerId,createdAt) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      "INSERT INTO tasks(title,description,dueDate,teamId,project,assigneeId,completed,subtasks,ongoing,dueTime,progress,completedAt,category,effort,priority,originalDueDate,shiftCount,id,ownerId,createdAt) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
       ...fields,
       id,
       uid,
@@ -544,7 +552,7 @@ async function api(req, res, path) {
       if (method === "DELETE") run("DELETE FROM tasks WHERE id=?", id);
       else
         run(
-          "UPDATE tasks SET title=?,description=?,dueDate=?,teamId=?,project=?,assigneeId=?,completed=?,subtasks=?,ongoing=?,dueTime=?,progress=?,completedAt=? WHERE id=?",
+          "UPDATE tasks SET title=?,description=?,dueDate=?,teamId=?,project=?,assigneeId=?,completed=?,subtasks=?,ongoing=?,dueTime=?,progress=?,completedAt=?,category=?,effort=?,priority=?,originalDueDate=?,shiftCount=? WHERE id=?",
           ...taskFields(b, t, uid),
           id,
         );

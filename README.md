@@ -37,3 +37,7 @@ Open a saved task with a deadline and select **Add to Google Calendar**. It open
 ## Task progress and Task Coach
 
 Set an optional deadline date and time when creating a task. Open a task to move its progress slider and save an update. The task shows its progress bar and a fire-emoji streak for days with progress updates or preparation check-ins. Task Coach summarizes tasks created and completed this month, average time to completion, and days with progress. Reminders appear while Taskfolio is open after you grant browser notification permission.
+
+## Dataset-backed deadline suggestion
+
+The eight work categories represented in the supplied 5,000-row task dataset show a suggested deadline based on the 80th percentile of observed creation-to-completion durations in comparable training tasks. The suggestion is a starting point and can be edited. Personal, family, shopping, and other categories without matching history do not receive a data-based estimate. A separate model for eventual delay after the final deadline was tested on 1,000 held-out tasks (81.6% accuracy; 0.883 ROC AUC). Since the final deadline can be shifted after creation, and a model for completion by an arbitrary chosen date did not outperform the baseline on held-out tasks, Taskfolio does not display a numerical delay probability for chosen dates. The training script and evaluation are in analysis/train.py and analysis/results.json.
