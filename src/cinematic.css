@@ -1,0 +1,52 @@
+.experience{position:fixed;inset:0;z-index:2000;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#122238 0,#03070e 60%,#010205 100%);color:#b6f8ff;font-family:monospace}
+.experience::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#b0e9ff08 5px 6px);pointer-events:none}
+.hud-rings{position:absolute;width:min(70vw,550px);aspect-ratio:1;border:1px solid #6ce8ff6b;border-radius:50%;box-shadow:0 0 0 28px #60d9ff08,0 0 0 90px #60d9ff04,inset 0 0 35px #5edfff30;animation:hud-spin 9s linear infinite}
+.hud-rings::before,.hud-rings::after{content:"";position:absolute;inset:11%;border:2px dashed #66e7ff88;border-radius:50%}.hud-rings::after{inset:-12%;border:1px dashed #b85b6d77;animation:hud-spin 14s linear reverse infinite}
+.hud-scan{position:absolute;width:55vw;height:2px;background:linear-gradient(90deg,transparent,#86f7ff,transparent);box-shadow:0 0 22px #64ebff;animation:scan 2.6s ease-in-out both}
+.reactor{position:relative;width:88px;aspect-ratio:1;border-radius:50%;border:8px solid #87434a;background:radial-gradient(circle,#fff 0 22%,#bffaff 23% 37%,#268fa8 38% 48%,#0c2434 49%);box-shadow:0 0 25px #7cf1ff9c,inset 0 0 16px #84faff}
+.reactor-large{width:154px;animation:reactor-up 2.6s both}
+.reactor i,.reactor b,.reactor span{position:absolute;inset:-15px;border:2px solid #85edff66;border-radius:50%;animation:hud-spin 5s linear infinite}.reactor b{inset:-28px;border-style:dashed;animation-direction:reverse}.reactor span{inset:12px;border:1px solid #ebffff}
+.experience-copy{position:absolute;bottom:12%;display:grid;gap:9px;text-align:center;letter-spacing:3px;font-size:12px}.experience-copy span{animation:readout 2.6s both}.experience-copy span:nth-child(2){animation-delay:.45s}.experience-copy strong{font-size:17px;animation:readout 2.6s .95s both}
+.skip-experience{position:absolute;right:24px;bottom:24px;z-index:5;border:1px solid #6ee4fb66;background:#101f2d;color:#d5faff;border-radius:20px;padding:9px 16px;cursor:pointer}
+.repulsor-hand{position:absolute;width:min(46vw,420px);aspect-ratio:1;transform:translateX(-8%);animation:hand-enter 1s both}.repulsor-hand img{width:100%;height:100%;object-fit:cover;clip-path:polygon(4% 62%,31% 60%,39% 70%,48% 75%,49% 99%,0 99%);filter:drop-shadow(0 0 15px #e46b55)}
+.repulsor-core{position:absolute;left:18%;top:72%;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 30px 15px #a9fbff,0 0 70px 40px #50d8ff;animation:charge 2.2s both}
+.laser{position:absolute;top:50%;left:28%;width:130vw;height:26px;transform:rotate(-12deg) scaleX(0);transform-origin:left;background:linear-gradient(90deg,#cfffff,#fff,#98e8ff);filter:blur(5px);box-shadow:0 0 25px 20px #7ce9ff,0 0 100px 60px #397fff7d;animation:fire 2.2s both}
+.blast-wave{position:absolute;width:10px;aspect-ratio:1;border-radius:50%;border:3px solid #d9ffff;opacity:0;animation:wave 2.2s both}
+.experience.access{animation:access-out 2.2s both}
+.hero-iron{width:min(75%,520px);height:auto;position:absolute;top:5%;object-fit:contain;border-radius:50%;box-shadow:0 0 90px #fc555c2a;animation:hero-float 5s ease-in-out infinite}
+.tf-poster{background:radial-gradient(ellipse at 50% 42%,#7d1b2b55,transparent 58%),linear-gradient(150deg,#161321,#0b1523)}
+.hero-copy{bottom:5%}.hero-copy .reactor{margin:23px auto 0;width:52px;border-width:5px}.hero-copy .reactor i,.hero-copy .reactor b{display:none}
+.tf-auth .tf-signin{background:linear-gradient(145deg,#0c1119ee,#17202ddd);padding:40px 60px}
+.tf-form-wrap{background:#10202c91;border:1px solid #75dbed4d;border-radius:22px;padding:36px;box-shadow:0 0 50px #47d7ff13,inset 0 1px #a8f5ff18;backdrop-filter:blur(20px)}
+.tf-auth input{border-color:#427d8c75;background:#07131fde}.tf-auth input:focus{border-color:#74e8ff;box-shadow:0 0 0 3px #50d9ef28}
+.tf-auth .tf-primary{background:linear-gradient(100deg,#a63845,#e4554a);box-shadow:0 0 24px #eb4f5845;letter-spacing:1px;text-transform:uppercase}
+.tf-auth .tf-primary:hover{filter:brightness(1.15)}
+@keyframes hud-spin{to{transform:rotate(360deg)}}@keyframes scan{0%{transform:translateY(-35vh);opacity:0}30%,80%{opacity:1}100%{transform:translateY(35vh);opacity:0}}
+@keyframes reactor-up{0%{opacity:.1;transform:scale(.6);filter:brightness(.2)}65%{opacity:1;transform:scale(1.1);filter:brightness(1.7)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes readout{0%,20%{opacity:0}50%,100%{opacity:1}}@keyframes hand-enter{from{opacity:0;transform:translate(-55%,35%)}to{opacity:1;transform:translate(-8%,0)}}
+@keyframes charge{0%{transform:scale(.2);opacity:0}55%{transform:scale(1.8);opacity:1}100%{transform:scale(2);opacity:1}}@keyframes fire{0%,50%{transform:rotate(-12deg) scaleX(0);opacity:0}68%,88%{transform:rotate(-12deg) scaleX(1);opacity:1}100%{opacity:0}}@keyframes wave{0%,55%{opacity:0;transform:scale(1)}75%{opacity:1;transform:scale(110)}100%{opacity:0;transform:scale(180)}}
+@keyframes access-out{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes hero-float{50%{transform:translateY(-10px)}}
+@media(max-width:900px){.tf-auth .tf-signin{padding:24px}.tf-form-wrap{padding:26px}.hero-iron{top:20%}}
+@media(max-width:700px){.tf-poster{display:none}.tf-auth .tf-signin{padding:20px}.tf-form-wrap{max-width:420px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.experience{display:none}.hero-iron{animation:none}}
+@media(max-width:700px){
+ .tf-auth .tf-signin{background:linear-gradient(180deg,#080e18ce 0%,#101727d9 42%,#0b111de8 100%)}
+ .tf-form-wrap{margin:155px auto 20px;background:#0b1726df}
+}
+@media(min-width:701px){.hero-iron{top:2%;max-height:58vh;object-fit:contain}.hero-copy{bottom:4%;padding-top:30px;background:linear-gradient(transparent,#0b1523c9 20%);border-radius:20px}.hero-copy h2{font-size:clamp(27px,2.6vw,38px)}}
+.tf-poster{background:linear-gradient(135deg,#151c29,#060b12);background-image:repeating-linear-gradient(115deg,#75879708 0 1px,transparent 1px 8px),radial-gradient(circle at 50% 42%,#1d60734d,transparent 45%)}
+.lab-reactor{position:absolute;top:21%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 0 45px #5cc9ea66)}
+.lab-reactor .reactor-large{animation:reactor-up 3s both,reactor-breathe 4s 3s ease-in-out infinite}
+@keyframes reactor-breathe{50%{box-shadow:0 0 45px #78eeff,inset 0 0 22px #8cffff}}
+@media(max-width:700px){.tf-auth .tf-signin{background:linear-gradient(145deg,#0c1119ee,#17202ddd)}.tf-form-wrap{margin:auto}}
+@media(max-width:700px){.tf-auth .tf-signin::before{content:"";position:absolute;top:92px;left:calc(50% - 32px);width:64px;height:64px;border:7px solid #883c47;border-radius:50%;background:radial-gradient(circle,#fff 0 21%,#8deeff 25% 42%,#0d3547 45%);box-shadow:0 0 30px #75ebff9c,0 0 75px #53bfff55;animation:reactor-breathe 4s infinite}.tf-form-wrap{margin:185px auto 30px}}
+/* Sign-in completes with a precise HUD confirmation. */
+.experience.access{background:radial-gradient(circle at center,#122b37 0,#07111d 45%,#03060c 100%)}
+.experience.access .hud-rings{border-color:#72edda66;box-shadow:0 0 0 32px #59edd80a,0 0 0 100px #59edd805}
+.access-symbol{position:relative;z-index:2;display:grid;place-items:center;width:120px;height:120px;border:2px solid #9dfff1;border-radius:50%;background:#0c3140;box-shadow:0 0 30px #67ebdf,0 0 100px #56e5e766;animation:access-lock 2.2s both}
+.access-symbol span{color:#efffff;font:64px system-ui;font-weight:300}
+.access-sweep{position:absolute;left:0;top:0;bottom:0;width:25vw;background:linear-gradient(90deg,transparent,#7fefff66,transparent);filter:blur(20px);transform:translateX(-100vw);animation:access-sweep 2.2s both}
+@keyframes access-lock{0%{opacity:0;transform:scale(.5)}35%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes access-sweep{0%,40%{transform:translateX(-100vw)}85%,100%{transform:translateX(120vw)}}
+.tf-auth .tf-primary{background:#0b1825b0;border:1px solid #75def0;color:#eaffff;box-shadow:inset 0 0 0 1px #6de6fb22,0 0 22px #58d8ed18;letter-spacing:1px;text-transform:uppercase}
+.tf-auth .tf-primary:hover{background:#193349cc;border-color:#b6f9ff;box-shadow:0 0 27px #74ebff55}
