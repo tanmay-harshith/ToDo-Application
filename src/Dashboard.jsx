@@ -120,7 +120,7 @@ function Modal({ title, close, children }) {
     </dialog>
   )
 }
-function TaskForm({ task, team, user, save, close, busy }) {
+function TaskForm({ task, team, user, save, close, busy, replan = false }) {
   const [draft, set] = useState(() => ({
     ...{
       ongoing: false,
@@ -137,6 +137,13 @@ function TaskForm({ task, team, user, save, close, busy }) {
       subtasks: [],
     },
     ...task,
+    ...(replan ? {
+      dueDate: '',
+      dueTime: '',
+      progress: 0,
+      completed: false,
+      subtasks: (task?.subtasks || []).map(s => ({...s, done: false})),
+    } : {}),
   }))
   const field = (key, val) => set((d) => ({ ...d, [key]: val }))
   return (
@@ -265,7 +272,7 @@ function TaskForm({ task, team, user, save, close, busy }) {
           className="tf-dash-primary"
           disabled={busy || !draft.title.trim()}
         >
-          {task ? 'Save changes' : 'Create task'}
+          {replan ? 'Create new plan' : task ? 'Save changes' : 'Create task'}
         </button>
       </footer>
     </form>
@@ -652,6 +659,7 @@ export default function Dashboard({ user, onLogout }) {
             {
               create: 'New task',
               edit: 'Edit task',
+              replan: 'Plan this task again',
               detail: 'Task details',
               team: 'Create a team',
               members: 'Team members',
@@ -665,9 +673,12 @@ export default function Dashboard({ user, onLogout }) {
               {error}
             </p>
           )}
-          {(modal === 'create' || modal === 'edit') && (
+          {(modal === 'create' || modal === 'edit' || modal === 'replan') && (
+            <>
+            {modal === 'replan' && <p className="goal-hint">A new task will be created. The previous task and its progress history stay available. Set a new deadline before saving if you need one.</p>}
             <TaskForm
-              task={modal === 'edit' ? active : null}
+              task={modal === 'edit' || modal === 'replan' ? active : null}
+              replan={modal === 'replan'}
               team={team}
               user={user}
               close={close}
@@ -678,20 +689,27 @@ export default function Dashboard({ user, onLogout }) {
                     title: d.title.trim(),
                     description: d.description,
                     dueDate: d.dueDate || '',
+                    dueTime: d.dueTime || '',
+                    ongoing: !!d.ongoing,
+                    category: d.category || 'Other',
+                    effort: d.effort || 'Medium',
+                    priority: d.priority || 'Medium',
+                    progress: d.progress || 0,
                     teamId: scope,
                     project: d.project,
                     assigneeId: d.assigneeId,
                     subtasks: d.subtasks,
                   }
                   await api(
-                    active ? 'tasks/' + active.id : 'tasks',
-                    active ? 'PATCH' : 'POST',
+                    modal === 'edit' ? 'tasks/' + active.id : 'tasks',
+                    modal === 'edit' ? 'PATCH' : 'POST',
                     fields,
                   )
                   close()
                 })
               }
             />
+            </>
           )}
           {modal === 'team' && (
             <form
@@ -863,6 +881,9 @@ export default function Dashboard({ user, onLogout }) {
                   >
                     <Icon name="edit" />
                     Edit
+                  </button>
+                  <button className="tf-secondary" onClick={() => open('replan', active.id)}>
+                    Plan this task again
                   </button>
                   <button
                     aria-label="Delete task"
