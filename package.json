@@ -12,6 +12,7 @@
     "start": "node --env-file-if-exists=.env server/index.mjs"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

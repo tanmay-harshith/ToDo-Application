@@ -1,4 +1,14 @@
-# Taskfolio local application
+# Taskfolio application
+
+## Deploy on Vercel
+
+Taskfolio now includes a Vercel Function for `/api/*` and uses a hosted Turso SQLite database for persistent accounts, teams, and tasks. The Vite preset builds the frontend. **Connect a database before redeploying**:
+
+1. In your Vercel project, open **Storage / Marketplace** and connect **Turso Cloud** to the project. Create a database. The integration supplies `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` as server-side environment variables. Do not prefix either variable with `VITE_` or add its token to the repository.
+2. Deploy this updated application from the repository. Keep the **Vite** preset, root directory containing `package.json`, build command `npm run build`, and output directory `dist`.
+3. After deployment, visit `/api/state` on your Vercel domain. It should return JSON containing `"user":null` before you sign in. Then open the root page and register an account.
+
+The hosted database starts empty. Existing local accounts and tasks are still in your local `data/taskfolio.sqlite`; redeploying does not transfer them. The bundled API contract tests run with a temporary local database using the same database client. Run `node test/vercel-contract.mjs` to check the Vercel handler path locally.
 
 Install Node.js 24 or later. Extract the ZIP, then in VS Code choose File → Open Folder and select the folder containing package.json. Open Terminal → New Terminal and run:
 
